@@ -1,0 +1,58 @@
+## @file
+#  Redmi K50 Pro (matisse / MT6983) 简单帧缓冲 GOP 驱动 (带 DSI Command Mode 刷帧触发)
+##
+
+[Defines]
+  INF_VERSION                    = 1.30
+  BASE_NAME                      = SimpleFbDxe
+  FILE_GUID                      = 6c8b1e20-3d54-4a9b-8f12-6983474f5031
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = SimpleFbDxeInitialize
+
+[Sources]
+  SimpleFbDxe.c
+
+[Packages]
+  MatissePkg/MatissePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  CacheMaintenanceLib
+  DebugLib
+  DxeServicesTableLib
+  FrameBufferBltLib
+  IoLib
+  MemoryAllocationLib
+  PcdLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+  UefiLib
+
+[Guids]
+  gEfiEventExitBootServicesGuid
+
+[Protocols]
+  gEfiDevicePathProtocolGuid
+  gEfiGraphicsOutputProtocolGuid
+
+[FixedPcd]
+  gMatissePkgTokenSpaceGuid.PcdMatisseFbBase
+  gMatissePkgTokenSpaceGuid.PcdMatisseFbPoolBase
+  gMatissePkgTokenSpaceGuid.PcdMatisseFbPoolSize
+  gMatissePkgTokenSpaceGuid.PcdMatisseFbWidth
+  gMatissePkgTokenSpaceGuid.PcdMatisseFbHeight
+  gMatissePkgTokenSpaceGuid.PcdMatisseDispMutexBase
+  gMatissePkgTokenSpaceGuid.PcdMatisseDispOvl0Base
+  gMatissePkgTokenSpaceGuid.PcdMatisseDispOvl0_2LBase
+  gMatissePkgTokenSpaceGuid.PcdMatisseDispOvl1_2LBase
+  gMatissePkgTokenSpaceGuid.PcdMatisseDsi0Base
+  gMatissePkgTokenSpaceGuid.PcdMatisseDispMutex1Base
+  gMatissePkgTokenSpaceGuid.PcdMatisseDispOvl1Base
+  gMatissePkgTokenSpaceGuid.PcdMatisseMatsBase
+
+[Depex]
+  TRUE

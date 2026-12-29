@@ -1,0 +1,54 @@
+## @file
+#  Redmi K50 Pro (matisse / MT6983) 多系统引导与 Gzip 解压引擎
+##
+
+[Defines]
+  INF_VERSION                    = 1.30
+  BASE_NAME                      = MatisseBootLib
+  FILE_GUID                      = a3b4c5d6-7e8f-4910-b2c3-69834d415442
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = MatisseBootLib|DXE_DRIVER UEFI_APPLICATION
+
+[Sources]
+  MatisseGzip.c
+  MatisseLinuxBoot.c
+  AArch64/LinuxJump.S
+
+[Packages]
+  ArmPkg/ArmPkg.dec
+  EmbeddedPkg/EmbeddedPkg.dec
+  MatissePkg/MatissePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  ArmLib
+  BaseLib
+  BaseMemoryLib
+  CacheMaintenanceLib
+  DebugLib
+  DevicePathLib
+  FdtLib
+  IoLib
+  MemoryAllocationLib
+  PcdLib
+  PrintLib
+  UefiBootServicesTableLib
+  UefiLib
+  UefiRuntimeServicesTableLib
+
+[Guids]
+  gEfiFileInfoGuid
+  gFdtTableGuid
+
+[Protocols]
+  gEfiBlockIoProtocolGuid
+  gEfiDevicePathProtocolGuid
+  gEfiLoadFile2ProtocolGuid
+  gEfiPartitionInfoProtocolGuid
+  gEfiSimpleFileSystemProtocolGuid
+
+[FixedPcd]
+  gMatissePkgTokenSpaceGuid.PcdMatisseToprguBase
+  gMatissePkgTokenSpaceGuid.PcdMatisseUfsHcBase

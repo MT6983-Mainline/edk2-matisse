@@ -1,0 +1,52 @@
+## @file
+#  Xiaomi Redmi K50 Pro (matisse / MT6983) UFS 主控平台驱动
+#  提供 gEdkiiUfsHostControllerProtocolGuid 与 gEdkiiUfsHcPlatformProtocolGuid (v3)
+##
+
+[Defines]
+  INF_VERSION                    = 1.30
+  BASE_NAME                      = MtkUfsDxe
+  FILE_GUID                      = 7c4f2a61-9b3e-4d58-8e17-698355465341
+  MODULE_TYPE                    = UEFI_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = MtkUfsDxeInitialize
+
+[Sources]
+  MtkUfsDxe.c
+
+[Packages]
+  MatissePkg/MatissePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  ArmSmcLib
+  BaseLib
+  BaseMemoryLib
+  CacheMaintenanceLib
+  DebugLib
+  DevicePathLib
+  IoLib
+  MemoryAllocationLib
+  PcdLib
+  TimerLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+  UefiLib
+
+[Guids]
+  gEfiEventExitBootServicesGuid
+
+[Protocols]
+  gEdkiiUfsHostControllerProtocolGuid   ## PRODUCES
+  gEdkiiUfsHcPlatformProtocolGuid       ## PRODUCES
+  gEfiDevicePathProtocolGuid           ## PRODUCES
+  gEfiCpuArchProtocolGuid              ## CONSUMES
+
+[FixedPcd]
+  gMatissePkgTokenSpaceGuid.PcdMatisseUfsHcBase
+  gMatissePkgTokenSpaceGuid.PcdMatisseUfsAoCfgBase
+  gMatissePkgTokenSpaceGuid.PcdMatisseUfsPdnCfgBase
+
+[Depex]
+  gEfiCpuArchProtocolGuid

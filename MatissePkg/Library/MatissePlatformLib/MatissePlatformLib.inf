@@ -1,0 +1,47 @@
+## @file
+#  Redmi K50 Pro (matisse / MT6983) ArmPlatformLib 实现
+##
+
+[Defines]
+  INF_VERSION                    = 1.30
+  BASE_NAME                      = MatissePlatformLib
+  FILE_GUID                      = 2f9d0c18-88b4-41d5-a3f1-69834d504c42
+  MODULE_TYPE                    = BASE
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = ArmPlatformLib
+
+[Packages]
+  ArmPkg/ArmPkg.dec
+  ArmPlatformPkg/ArmPlatformPkg.dec
+  MatissePkg/MatissePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  ArmLib
+  BaseMemoryLib
+  DebugLib
+  IoLib
+  MemoryAllocationLib
+  PcdLib
+
+[Sources.common]
+  MatissePlatformLib.c
+  MatissePlatformMem.c
+
+[Sources.AArch64]
+  AArch64/MatissePlatformHelper.S
+
+[FixedPcd]
+  gArmPlatformTokenSpaceGuid.PcdCoreCount
+  gArmPlatformTokenSpaceGuid.PcdClusterCount
+  gArmTokenSpaceGuid.PcdArmPrimaryCore
+  gArmTokenSpaceGuid.PcdArmPrimaryCoreMask
+  gArmTokenSpaceGuid.PcdSystemMemoryBase
+  gArmTokenSpaceGuid.PcdSystemMemorySize
+  gMatissePkgTokenSpaceGuid.PcdMatisseToprguBase
+  gMatissePkgTokenSpaceGuid.PcdMatisseFbPoolBase
+  gMatissePkgTokenSpaceGuid.PcdMatisseFbPoolSize
+
+[Ppis]
+  gArmMpCoreInfoPpiGuid

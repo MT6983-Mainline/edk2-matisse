@@ -1,0 +1,62 @@
+## @file
+#  Redmi K50 Pro (matisse / MT6983) PlatformBootManagerLib
+##
+
+[Defines]
+  INF_VERSION                    = 1.30
+  BASE_NAME                      = MatissePlatformBootManagerLib
+  FILE_GUID                      = 8e41c2f0-1a90-4b88-9012-698350424d4c
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = PlatformBootManagerLib|DXE_DRIVER
+
+[Sources]
+  MatissePlatformBm.c
+
+[Packages]
+  EmbeddedPkg/EmbeddedPkg.dec
+  MatissePkg/MatissePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  MdePkg/MdePkg.dec
+  ShellPkg/ShellPkg.dec
+
+[LibraryClasses]
+  ArmLib
+  BaseLib
+  BaseMemoryLib
+  CacheMaintenanceLib
+  DebugLib
+  DevicePathLib
+  IoLib
+  MatisseBootLib
+  MemoryAllocationLib
+  PcdLib
+  TimerLib
+  UefiBootManagerLib
+  UefiBootServicesTableLib
+  UefiLib
+
+[Guids]
+  gFdtTableGuid
+  gUefiShellFileGuid
+
+[Protocols]
+  gEdkiiUfsHostControllerProtocolGuid
+  gEfiBlockIoProtocolGuid
+  gEfiExtScsiPassThruProtocolGuid
+  gEfiFirmwareVolume2ProtocolGuid
+  gEfiGraphicsOutputProtocolGuid
+  gEfiLoadedImageProtocolGuid
+  gEfiScsiIoProtocolGuid
+  gEfiSimpleFileSystemProtocolGuid
+  gEfiSimpleTextInProtocolGuid
+
+[FixedPcd]
+  gMatissePkgTokenSpaceGuid.PcdMatisseKeypadBase
+  gMatissePkgTokenSpaceGuid.PcdMatisseLkFdtSlot
+  gMatissePkgTokenSpaceGuid.PcdMatisseMatsBase
+  gMatissePkgTokenSpaceGuid.PcdMatissePmifBase
+  gMatissePkgTokenSpaceGuid.PcdMatisseUfsHcBase
+
+[Pcd]
+  gEfiMdePkgTokenSpaceGuid.PcdPlatformBootTimeOut
