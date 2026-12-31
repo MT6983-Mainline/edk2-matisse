@@ -1,0 +1,47 @@
+## @file
+#  Xiaomi Redmi K50 Pro (matisse / MT6983) 实体按键 ConIn 驱动
+#  支持 MediaTek KPD (音量下) 与 MT6363 PMIC SPMI (音量上/电源键)
+##
+
+[Defines]
+  INF_VERSION                    = 1.30
+  BASE_NAME                      = MatisseKeypadDxe
+  FILE_GUID                      = 91b8d3c4-7c4d-4f19-a683-69834b504402
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = MatisseKeypadDxeInitialize
+
+[Sources]
+  MatisseKeypadDxe.c
+
+[Packages]
+  MatissePkg/MatissePkg.dec
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  DevicePathLib
+  IoLib
+  MemoryAllocationLib
+  PcdLib
+  TimerLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+  UefiLib
+
+[Guids]
+  gEfiEventExitBootServicesGuid
+
+[Protocols]
+  gEfiDevicePathProtocolGuid          ## PRODUCES
+  gEfiSimpleTextInProtocolGuid        ## PRODUCES
+  gEfiSimpleTextInputExProtocolGuid   ## PRODUCES
+
+[FixedPcd]
+  gMatissePkgTokenSpaceGuid.PcdMatisseKeypadBase
+  gMatissePkgTokenSpaceGuid.PcdMatissePmifBase
+
+[Depex]
+  TRUE

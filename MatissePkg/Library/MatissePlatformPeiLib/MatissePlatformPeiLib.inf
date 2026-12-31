@@ -1,0 +1,28 @@
+## @file
+#  Redmi K50 Pro (matisse / MT6983) PlatformPeiLib
+##
+
+[Defines]
+  INF_VERSION                    = 1.30
+  BASE_NAME                      = MatissePlatformPeiLib
+  FILE_GUID                      = 4a12e890-7c31-4f82-8e15-69835045494c
+  MODULE_TYPE                    = SEC
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = PlatformPeiLib
+
+[Sources]
+  MatissePlatformPeiLib.c
+
+[Packages]
+  ArmPkg/ArmPkg.dec
+  ArmPlatformPkg/ArmPlatformPkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  HobLib
+  PcdLib
+
+[FixedPcd]
+  gArmTokenSpaceGuid.PcdFvBaseAddress
+  gArmTokenSpaceGuid.PcdFvSize

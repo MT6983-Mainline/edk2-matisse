@@ -1,0 +1,39 @@
+## @file
+#  Redmi K50 Pro (matisse / MT6983) 帧缓冲 + MATS 双路 SerialPortLib
+##
+
+[Defines]
+  INF_VERSION                    = 1.30
+  BASE_NAME                      = MatisseSerialPortLib
+  FILE_GUID                      = 5b23f410-91a2-4c77-8011-698353455249
+  MODULE_TYPE                    = BASE
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = SerialPortLib
+
+[Sources]
+  MatisseSerialPortLib.c
+
+[Packages]
+  MatissePkg/MatissePkg.dec
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  BaseLib
+  CacheMaintenanceLib
+  IoLib
+  PcdLib
+
+[FixedPcd]
+  gMatissePkgTokenSpaceGuid.PcdMatisseFbBase
+  gMatissePkgTokenSpaceGuid.PcdMatisseFbPoolBase
+  gMatissePkgTokenSpaceGuid.PcdMatisseFbPoolSize
+  gMatissePkgTokenSpaceGuid.PcdMatisseFbWidth
+  gMatissePkgTokenSpaceGuid.PcdMatisseFbHeight
+  gMatissePkgTokenSpaceGuid.PcdMatisseDispMutexBase
+  gMatissePkgTokenSpaceGuid.PcdMatisseDispOvl0Base
+  gMatissePkgTokenSpaceGuid.PcdMatisseDispOvl0_2LBase
+  gMatissePkgTokenSpaceGuid.PcdMatisseDispOvl1_2LBase
+  gMatissePkgTokenSpaceGuid.PcdMatisseDsi0Base
+  gMatissePkgTokenSpaceGuid.PcdMatisseDispMutex1Base
+  gMatissePkgTokenSpaceGuid.PcdMatisseDispOvl1Base
+  gMatissePkgTokenSpaceGuid.PcdMatisseMatsBase

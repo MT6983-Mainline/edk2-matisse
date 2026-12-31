@@ -1,0 +1,7 @@
+*.o
+*.elf
+*.bin
+*.obj
+*.efi
+*.pyc
+__pycache__/
